@@ -167,9 +167,6 @@ const Closing: React.FC = () => (
       <br />
       Understand it.
     </div>
-    <div style={{fontFamily: inter, fontWeight: 700, fontSize: 44, color: C.ink, background: '#fff', border: `4px solid ${C.ink}`, borderRadius: 14, padding: '12px 24px'}}>
-      Comment <span style={{color: CASE_COLORS.Biernik, fontWeight: 900}}>TOWER</span> for the full table
-    </div>
   </Safe>
 );
 
