@@ -231,9 +231,10 @@ export const DrawArrow: React.FC<{delay?: number; length?: number; color?: strin
 
 // ---------- Hal tablosu ----------
 
-export type TableCol = {title: string; sub: string; adj: string; noun: string; adjKind?: Kind; nounKind?: Kind; same?: boolean};
+// asMianownik: Biernik eki Mianownik ile aynı -> küçük "= Mianownik" etiketi
+export type TableCol = {title: string; sub: string; adj: string; noun: string; asMianownik?: boolean};
 
-export const CaseTable: React.FC<{caseName: string; cols: TableCol[]; examples: React.ReactNode[]; focus: number; stepFrames?: number; dimAt?: number}> = ({
+export const CaseTable: React.FC<{caseName: string; cols: TableCol[]; examples?: React.ReactNode[]; focus: number; stepFrames?: number; dimAt?: number}> = ({
   caseName,
   cols,
   examples,
@@ -243,9 +244,18 @@ export const CaseTable: React.FC<{caseName: string; cols: TableCol[]; examples: 
 }) => {
   const f = useCurrentFrame();
   const color = CASE_COLORS[caseName] ?? C.ink;
-  const cell = (v: string, kind: Kind | undefined, same: boolean | undefined) => (
-    <div style={{fontFamily: inter, fontWeight: 900, fontSize: same ? 34 : SIZE.table, color: same ? C.ink : kindColor(kind), textAlign: 'center', lineHeight: 1.1}}>{v}</div>
-  );
+  const cell = (v: string, kind: Kind, tag: boolean | undefined) => {
+    const lines = v.split(' / ');
+    const fs = lines.length > 2 ? 40 : SIZE.table;
+    return (
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
+        <div style={{fontFamily: inter, fontWeight: 900, fontSize: fs, color: kindColor(kind), textAlign: 'center', lineHeight: 1.05}}>
+          {lines.length > 2 ? lines.map((l, i) => <div key={i}>{l}</div>) : lines.join(' / ')}
+        </div>
+        {tag && <div style={{fontFamily: inter, fontWeight: 700, fontSize: 20, color: CASE_COLORS.Mianownik, border: `2px solid ${CASE_COLORS.Mianownik}`, borderRadius: 8, padding: '2px 6px'}}>= Mianownik</div>}
+      </div>
+    );
+  };
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26, width: '100%'}}>
       <Label text={`${caseName.toUpperCase()} · KOGO? CO?`} color={color} size={48} />
@@ -253,7 +263,7 @@ export const CaseTable: React.FC<{caseName: string; cols: TableCol[]; examples: 
         <div />
         {cols.map((c, i) => {
           const p = useInAt(f, i * stepFrames);
-          const dim = f >= dimAt && i !== focus ? 0.25 : 1;
+          const dim = f >= dimAt && i !== focus ? 0.45 : 1;
           return (
             <div key={i} style={{opacity: p * dim, padding: '14px 6px', textAlign: 'center', borderLeft: `3px solid ${C.ink}`, background: i === focus && f >= dimAt ? '#F3EFFF' : 'transparent'}}>
               <div style={{fontFamily: inter, fontWeight: 900, fontSize: 30, color: C.ink}}>{c.title}</div>
@@ -268,10 +278,10 @@ export const CaseTable: React.FC<{caseName: string; cols: TableCol[]; examples: 
             </div>
             {cols.map((c, i) => {
               const p = useInAt(f, i * stepFrames + 6);
-              const dim = f >= dimAt && i !== focus ? 0.25 : 1;
+              const dim = f >= dimAt && i !== focus ? 0.45 : 1;
               return (
                 <div key={i} style={{opacity: p * dim, borderTop: `3px solid ${C.ink}`, borderLeft: `3px solid ${C.ink}`, padding: '22px 6px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: i === focus && f >= dimAt ? '#F3EFFF' : 'transparent'}}>
-                  {row === 'adj' ? cell(c.adj, c.adjKind, c.same) : cell(c.noun, c.nounKind, c.same)}
+                  {row === 'adj' ? cell(c.adj, 'adj', c.asMianownik) : cell(c.noun, 'noun', c.asMianownik)}
                 </div>
               );
             })}
@@ -279,7 +289,7 @@ export const CaseTable: React.FC<{caseName: string; cols: TableCol[]; examples: 
         ))}
       </div>
       <div style={{display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center'}}>
-        {examples.map((e, i) => {
+        {(examples ?? []).map((e, i) => {
           const p = useInAt(f, cols.length * stepFrames + i * 8);
           const dim = f >= dimAt && i !== focus ? 0.3 : 1;
           return (
