@@ -3,12 +3,10 @@
 import React from 'react';
 import {Sequence} from 'remotion';
 import {Board, Safe, Label, Tick, Phrase, RuleChip, StickFigure, SpeechBubble, BadMark, DrawArrow, CaseTable, Tower, Captions, Caption, Word, usePop} from '../components';
-import {C, inter, caveat, CASE_COLORS, FPS} from '../theme';
+import {C, inter, caveat, CASE_COLORS, FPS, TOWER_ORDER} from '../theme';
 
 const s = (sec: number) => Math.round(sec * FPS);
 
-// Kule sırası: Mianownik zemin kat, Wołacz en üstte
-export const TOWER_ORDER = ['Mianownik', 'Biernik', 'Dopełniacz', 'Miejscownik', 'Narzędnik', 'Celownik', 'Wołacz'];
 
 // Sahne sınırları (saniye) — ses gelince klip sürelerine göre güncellenecek
 const T = {tower: 0, hook: 3, trigger: 9, kanapka: 14, herbata: 21, sentence: 26, table: 30, quiz: 38, closing: 43, end: 46};
@@ -24,7 +22,7 @@ const dużaHerbata: Word[] = [
 ];
 
 const captions: Caption[] = [
-  {from: 0, to: 3, text: 'Floor two of the tower: Biernik.'},
+  {from: 0, to: 3, text: 'Floor three of the tower: Biernik.'},
   {from: 3, to: 6, text: 'Poproszę… duża kanapka… i duża herbata.'},
   {from: 6, to: 9, text: "They'll understand you. But it's not Polish yet."},
   {from: 9, to: 11.5, text: '"Poproszę" means "I\'d like". It\'s a trigger.'},
@@ -46,7 +44,7 @@ const captions: Caption[] = [
 const TowerIntro: React.FC = () => (
   <Safe>
     <Tower cases={TOWER_ORDER} highlight="Biernik" />
-    <Label text="FLOOR 2 · BIERNIK" color={CASE_COLORS.Biernik} delay={s(1.4)} size={60} />
+    <Label text="FLOOR 3 · BIERNIK" color={CASE_COLORS.Biernik} delay={s(1.4)} size={60} />
   </Safe>
 );
 

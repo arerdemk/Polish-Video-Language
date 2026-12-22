@@ -1,7 +1,7 @@
 # video-studio
 
 Polish Language Reels için Remotion şablonları. Notlar ve senaryolar Beyin'de:
-`Beyin/projects/Polish Language/` (Kurallar.md, Gorsel Format.md, Videos/).
+`Beyin/projects/Polish Language Video/` (Proje Plani, Kurallar, Videos/). Proje özeti: PLAN.md.
 
 - Görsel format: `src/theme.ts` (onaylı formatın kod hali)
 - Ortak parçalar: `src/components.tsx` (kelime/ek değişimi, tablo, quiz, kule, altyazı)

@@ -25,6 +25,10 @@ export const CASE_COLORS: Record<string, string> = {
   'Wołacz': '#8D5524',
 };
 
+// Kule sırası = Lehçe A1 kitabındaki ders sırası (kullanıcı kararı 2026-12-21).
+// Mianownik zemin kat (FLOOR 1); Wołacz kitapta yok, en üstte.
+export const TOWER_ORDER = ['Mianownik', 'Narzędnik', 'Biernik', 'Dopełniacz', 'Celownik', 'Miejscownik', 'Wołacz'];
+
 // Instagram arayüzünün kapattığı alanlar
 export const SAFE = {top: 220, bottom: 380, right: 140, left: 80};
 
