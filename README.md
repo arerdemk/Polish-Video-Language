@@ -5,6 +5,7 @@ Polish Language Reels için Remotion şablonları. Notlar ve senaryolar Beyin'de
 
 - Görsel format: `src/theme.ts` (onaylı formatın kod hali)
 - Ortak parçalar: `src/components.tsx` (kelime/ek değişimi, tablo, quiz, kule, altyazı)
+- Kağıt çizimi görünümü: `src/paper.tsx` (kağıt, el çizimi çizgi, el yazısı, küçük çizimler)
 - Her video: `src/videos/<Ad>.tsx` (sadece metin, ek ve zamanlama)
 
 Önizleme stüdyosu: `npm run studio`
