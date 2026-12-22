@@ -5,7 +5,7 @@ Companion quiz site: https://github.com/arerdemk/polish-quiz
 
 ## Format
 - One short video per case; simple, hand-drawn-on-paper look.
-- Built with Remotion: shared look in `src/theme.ts`, parts in `src/components.tsx`, each video is `src/videos/<Name>.tsx`.
+- Built with Remotion: shared look in `src/theme.ts`, parts in `src/components.tsx`, hand-drawn paper parts in `src/paper.tsx`, each video is `src/videos/<Name>.tsx`.
 - Voice: AI voice. Claude writes the lines, the owner records clips in ElevenLabs (`01.mp3`, `02.mp3`…), Claude times the scenes to them.
 - Closing line points to the quiz: "Practice it with the quiz, link in bio."
 
@@ -20,5 +20,5 @@ Quiz site order: Mianownik → Narzędnik → Biernik → Dopełniacz (open ques
 ## Status
 | # | Case | Status |
 |---|---|---|
-| 1 | Mianownik | Script approved; waiting for voice clips and a silent preview |
+| 1 | Mianownik | Script approved; silent preview built (`Mianownik.tsx`); waiting for voice clips `01.mp3`–`10.mp3` |
 | 2 | Biernik | Older drafts here: `Poprosze.tsx`, `Menu.tsx` (contain tower parts, to be reworked) |
